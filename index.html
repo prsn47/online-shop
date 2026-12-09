@@ -126,9 +126,11 @@
             background: #106b49;
         }
 
+        /* КОШИК */
+
         .cart {
             flex: 1;
-            min-width: 260px;
+            min-width: 280px;
             background: white;
             padding: 20px;
             border-radius: 12px;
@@ -149,13 +151,43 @@
             object-fit: contain;
         }
 
-        .cart-item h4 {
+        .cart-info {
+            flex: 1;
+        }
+
+        .cart-info h4 {
             margin: 5px 0;
         }
 
-        .cart-item p {
+        .cart-info p {
             margin: 5px 0;
             font-size: 13px;
+        }
+
+        .cart-counter {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 8px 0;
+        }
+
+        .cart-counter button {
+            width: 27px;
+            height: 27px;
+            border: none;
+            border-radius: 5px;
+            background: #263b59;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .cart-counter button:hover {
+            background: #416a9e;
+        }
+
+        .cart-quantity {
+            font-weight: bold;
         }
 
         .total {
@@ -199,13 +231,15 @@
     <div class="container">
 
         <!-- КАРТКИ ТОВАРІВ -->
+
         <section class="products">
 
             <h2>КАРТКИ ТОВАРІВ</h2>
 
             <div class="product-list">
 
-                <!-- Товар 1 -->
+                <!-- ТОВАР 1 -->
+
                 <div class="product"
                      data-name="Навушники"
                      data-price="1200">
@@ -230,7 +264,8 @@
 
                 </div>
 
-                <!-- Товар 2 -->
+                <!-- ТОВАР 2 -->
+
                 <div class="product"
                      data-name="Смарт-годинник"
                      data-price="2500">
@@ -255,7 +290,8 @@
 
                 </div>
 
-                <!-- Товар 3 -->
+                <!-- ТОВАР 3 -->
+
                 <div class="product"
                      data-name="Клавіатура"
                      data-price="1800">
@@ -280,7 +316,8 @@
 
                 </div>
 
-                <!-- Товар 4 -->
+                <!-- ТОВАР 4 -->
+
                 <div class="product"
                      data-name="Фотоапарат"
                      data-price="8500">
@@ -309,6 +346,7 @@
         </section>
 
         <!-- КОШИК -->
+
         <aside class="cart">
 
             <h2>КОШИК</h2>
@@ -329,7 +367,8 @@
         <p>© 2026 TECH STORE | Інтернет-магазин техніки</p>
     </footer>
 
-    <!-- Підключення JavaScript -->
+    <!-- ПІДКЛЮЧЕННЯ JAVASCRIPT -->
+
     <script src="script.js"></script>
 
 </body>

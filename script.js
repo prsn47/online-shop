@@ -1,24 +1,20 @@
-
 // ======================================
 // ЛІЧИЛЬНИКИ ТОВАРІВ
 // ======================================
 
-// Відстежуємо кліки на сторінці
 window.addEventListener('click', function(event) {
 
     // Знаходимо батьківську картку товару
     const card = event.target.closest('.product');
 
-    // Якщо клік був поза карткою
     if (!card) return;
 
-    // Отримуємо лічильник товару
+    // Отримуємо лічильник
     const quantityElement = card.querySelector('.quantity');
 
-    // Отримуємо поточну кількість
     let quantity = Number(quantityElement.textContent);
 
-    // Перевіряємо натискання кнопки "+"
+    // Збільшення кількості
     if (event.target.classList.contains('plus')) {
 
         quantity++;
@@ -26,10 +22,11 @@ window.addEventListener('click', function(event) {
         quantityElement.textContent = quantity;
     }
 
-    // Перевіряємо натискання кнопки "-"
+    // Зменшення кількості
     if (event.target.classList.contains('minus')) {
 
         if (quantity > 0) {
+
             quantity--;
 
             quantityElement.textContent = quantity;
@@ -40,12 +37,12 @@ window.addEventListener('click', function(event) {
 
 
 // ======================================
-// НАПОВНЕННЯ КОШИКА ТОВАРІВ
+// ДОДАВАННЯ ТОВАРІВ У КОШИК
 // ======================================
 
 window.addEventListener('click', function(event) {
 
-    // Перевіряємо, чи натиснуто кнопку "У кошик"
+    // Перевіряємо натискання кнопки "У кошик"
     if (event.target.hasAttribute('data-cart')) {
 
         // Знаходимо картку товару
@@ -63,13 +60,9 @@ window.addEventListener('click', function(event) {
             quantity: Number(
                 card.querySelector('.quantity').textContent
             )
-
         };
 
-        // Перевіряємо створений об'єкт
-        console.log(productInfo);
-
-        // Перевіряємо кількість товару
+        // Перевіряємо кількість
         if (productInfo.quantity <= 0) {
 
             alert('Спочатку виберіть кількість товару!');
@@ -77,26 +70,43 @@ window.addEventListener('click', function(event) {
             return;
         }
 
-        // Створюємо HTML-шаблон товару для кошика
+        // Перевіряємо об'єкт у консолі
+        console.log(productInfo);
+
+        // Створюємо HTML-шаблон товару
         const cartItemHTML = `
 
-            <div class="cart-item">
+            <div class="cart-item"
+                 data-price="${productInfo.price}"
+                 data-quantity="${productInfo.quantity}">
 
                 <img
                     src="${productInfo.img}"
                     alt="${productInfo.name}">
 
-                <div>
+                <div class="cart-info">
 
                     <h4>${productInfo.name}</h4>
 
                     <p>
-                        Кількість: ${productInfo.quantity}
-                    </p>
-
-                    <p>
                         Ціна: ${productInfo.price} грн
                     </p>
+
+                    <div class="cart-counter">
+
+                        <button
+                            type="button"
+                            class="cart-minus">-</button>
+
+                        <span class="cart-quantity">
+                            ${productInfo.quantity}
+                        </span>
+
+                        <button
+                            type="button"
+                            class="cart-plus">+</button>
+
+                    </div>
 
                     <p>
                         Сума:
@@ -115,11 +125,10 @@ window.addEventListener('click', function(event) {
         // Знаходимо блок кошика
         const cartItems = document.getElementById('cart-items');
 
-        // Видаляємо повідомлення про порожній кошик
+        // Видаляємо повідомлення "Кошик порожній"
         if (!cartItems.querySelector('.cart-item')) {
 
             cartItems.innerHTML = '';
-
         }
 
         // Додаємо товар до кошика
@@ -128,15 +137,90 @@ window.addEventListener('click', function(event) {
             cartItemHTML
         );
 
-        // Оновлюємо загальну вартість
-        updateTotal();
-
-        // Обнуляємо лічильник після додавання
+        // Обнуляємо лічильник картки
         card.querySelector('.quantity').textContent = 0;
 
+        // Оновлюємо загальну вартість
+        updateTotal();
     }
 
 });
+
+
+// ======================================
+// ЗМІНА КІЛЬКОСТІ ТОВАРІВ У КОШИКУ
+// ======================================
+
+window.addEventListener('click', function(event) {
+
+    // Знаходимо картку товару в кошику
+    const cartItem = event.target.closest('.cart-item');
+
+    // Перевіряємо, чи клік був у межах кошика
+    if (!cartItem) return;
+
+    // Отримуємо поточну кількість
+    let quantity = Number(cartItem.dataset.quantity);
+
+    // Отримуємо ціну товару
+    const price = Number(cartItem.dataset.price);
+
+    // Збільшення кількості
+    if (event.target.classList.contains('cart-plus')) {
+
+        quantity++;
+    }
+
+    // Зменшення кількості
+    if (event.target.classList.contains('cart-minus')) {
+
+        quantity--;
+
+        // Якщо кількість менше або дорівнює нулю
+        // Видаляємо товар із кошика
+        if (quantity <= 0) {
+
+            cartItem.remove();
+
+            // Перевіряємо, чи кошик порожній
+            checkEmptyCart();
+
+            // Перераховуємо загальну вартість
+            updateTotal();
+
+            return;
+        }
+    }
+
+    // Оновлюємо кількість товару
+    cartItem.dataset.quantity = quantity;
+
+    cartItem.querySelector('.cart-quantity').textContent = quantity;
+
+    // Оновлюємо суму конкретного товару
+    cartItem.querySelector('.item-sum').textContent =
+        price * quantity;
+
+    // Перераховуємо загальну вартість
+    updateTotal();
+
+});
+
+
+// ======================================
+// ПЕРЕВІРКА ПОРОЖНЬОГО КОШИКА
+// ======================================
+
+function checkEmptyCart() {
+
+    const cartItems = document.getElementById('cart-items');
+
+    // Якщо товарів немає
+    if (cartItems.querySelectorAll('.cart-item').length === 0) {
+
+        cartItems.innerHTML = '<p>Кошик порожній</p>';
+    }
+}
 
 
 // ======================================
@@ -145,13 +229,12 @@ window.addEventListener('click', function(event) {
 
 function updateTotal() {
 
-    // Знаходимо всі товари в кошику
+    // Отримуємо всі товари в кошику
     const items = document.querySelectorAll('.cart-item');
 
-    // Початкова сума
     let total = 0;
 
-    // Перебираємо всі товари
+    // Перебираємо товари
     items.forEach(function(item) {
 
         const sum = Number(
@@ -159,10 +242,8 @@ function updateTotal() {
         );
 
         total += sum;
-
     });
 
-    // Відображаємо загальну вартість
+    // Відображаємо загальну суму
     document.getElementById('total').textContent = total;
-
 }
