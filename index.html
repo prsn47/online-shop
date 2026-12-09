@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="uk">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>TECH STORE - Інтернет-магазин</title>
 
     <style>
@@ -26,7 +28,7 @@
 
         header h1 {
             margin: 0;
-            font-size: 30px;
+            font-size: 32px;
         }
 
         header p {
@@ -46,7 +48,8 @@
             flex: 3;
         }
 
-        .products h2, .cart h2 {
+        .products h2,
+        .cart h2 {
             margin-top: 0;
         }
 
@@ -133,9 +136,26 @@
         }
 
         .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
             border-bottom: 1px solid #ddd;
-            padding: 10px 0;
-            font-size: 14px;
+            padding: 12px 0;
+        }
+
+        .cart-item img {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+        }
+
+        .cart-item h4 {
+            margin: 5px 0;
+        }
+
+        .cart-item p {
+            margin: 5px 0;
+            font-size: 13px;
         }
 
         .total {
@@ -157,7 +177,8 @@
                 flex-direction: column;
             }
 
-            .products, .cart {
+            .products,
+            .cart {
                 width: 100%;
             }
 
@@ -170,192 +191,146 @@
 
 <body>
 
-<header>
-    <h1>TECH STORE</h1>
-    <p>Твій магазин сучасної техніки</p>
-</header>
+    <header>
+        <h1>TECH STORE</h1>
+        <p>Твій магазин сучасної техніки</p>
+    </header>
 
-<div class="container">
+    <div class="container">
 
-    <section class="products">
-        <h2>КАРТКИ ТОВАРІВ</h2>
+        <!-- КАРТКИ ТОВАРІВ -->
+        <section class="products">
 
-        <div class="product-list">
+            <h2>КАРТКИ ТОВАРІВ</h2>
 
-            <div class="product" data-name="Навушники" data-price="1200">
-                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"
-                     alt="Навушники">
-                <h3>Навушники</h3>
-                <p class="price">1200 грн</p>
+            <div class="product-list">
 
-                <div class="counter">
-                    <button class="minus">-</button>
-                    <span class="quantity">0</span>
-                    <button class="plus">+</button>
+                <!-- Товар 1 -->
+                <div class="product"
+                     data-name="Навушники"
+                     data-price="1200">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"
+                        alt="Навушники">
+
+                    <h3>Навушники</h3>
+
+                    <p class="price">1200 грн</p>
+
+                    <div class="counter">
+                        <button class="minus" type="button">-</button>
+                        <span class="quantity">0</span>
+                        <button class="plus" type="button">+</button>
+                    </div>
+
+                    <button data-cart type="button" class="add-button">
+                        + У кошик
+                    </button>
+
                 </div>
 
-                <button class="add-button">Додати в кошик</button>
-            </div>
+                <!-- Товар 2 -->
+                <div class="product"
+                     data-name="Смарт-годинник"
+                     data-price="2500">
 
-            <div class="product" data-name="Смарт-годинник" data-price="2500">
-                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"
-                     alt="Годинник">
-                <h3>Смарт-годинник</h3>
-                <p class="price">2500 грн</p>
+                    <img
+                        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"
+                        alt="Смарт-годинник">
 
-                <div class="counter">
-                    <button class="minus">-</button>
-                    <span class="quantity">0</span>
-                    <button class="plus">+</button>
+                    <h3>Смарт-годинник</h3>
+
+                    <p class="price">2500 грн</p>
+
+                    <div class="counter">
+                        <button class="minus" type="button">-</button>
+                        <span class="quantity">0</span>
+                        <button class="plus" type="button">+</button>
+                    </div>
+
+                    <button data-cart type="button" class="add-button">
+                        + У кошик
+                    </button>
+
                 </div>
 
-                <button class="add-button">Додати в кошик</button>
-            </div>
+                <!-- Товар 3 -->
+                <div class="product"
+                     data-name="Клавіатура"
+                     data-price="1800">
 
-            <div class="product" data-name="Клавіатура" data-price="1800">
-                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400"
-                     alt="Клавіатура">
-                <h3>Клавіатура</h3>
-                <p class="price">1800 грн</p>
+                    <img
+                        src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400"
+                        alt="Клавіатура">
 
-                <div class="counter">
-                    <button class="minus">-</button>
-                    <span class="quantity">0</span>
-                    <button class="plus">+</button>
+                    <h3>Клавіатура</h3>
+
+                    <p class="price">1800 грн</p>
+
+                    <div class="counter">
+                        <button class="minus" type="button">-</button>
+                        <span class="quantity">0</span>
+                        <button class="plus" type="button">+</button>
+                    </div>
+
+                    <button data-cart type="button" class="add-button">
+                        + У кошик
+                    </button>
+
                 </div>
 
-                <button class="add-button">Додати в кошик</button>
-            </div>
+                <!-- Товар 4 -->
+                <div class="product"
+                     data-name="Фотоапарат"
+                     data-price="8500">
 
-            <div class="product" data-name="Фотоапарат" data-price="8500">
-                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400"
-                     alt="Фотоапарат">
-                <h3>Фотоапарат</h3>
-                <p class="price">8500 грн</p>
+                    <img
+                        src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400"
+                        alt="Фотоапарат">
 
-                <div class="counter">
-                    <button class="minus">-</button>
-                    <span class="quantity">0</span>
-                    <button class="plus">+</button>
+                    <h3>Фотоапарат</h3>
+
+                    <p class="price">8500 грн</p>
+
+                    <div class="counter">
+                        <button class="minus" type="button">-</button>
+                        <span class="quantity">0</span>
+                        <button class="plus" type="button">+</button>
+                    </div>
+
+                    <button data-cart type="button" class="add-button">
+                        + У кошик
+                    </button>
+
                 </div>
 
-                <button class="add-button">Додати в кошик</button>
+            </div>
+        </section>
+
+        <!-- КОШИК -->
+        <aside class="cart">
+
+            <h2>КОШИК</h2>
+
+            <div id="cart-items">
+                <p>Кошик порожній</p>
             </div>
 
-        </div>
-    </section>
+            <div class="total">
+                Разом: <span id="total">0</span> грн
+            </div>
 
-    <aside class="cart">
-        <h2>КОШИК</h2>
+        </aside>
 
-        <div id="cart-items">
-            <p>Кошик порожній</p>
-        </div>
+    </div>
 
-        <div class="total">
-            Разом: <span id="total">0</span> грн
-        </div>
-    </aside>
+    <footer>
+        <p>© 2026 TECH STORE | Інтернет-магазин техніки</p>
+    </footer>
 
-</div>
-
-<footer>
-    <p>© 2026 TECH STORE | Інтернет-магазин техніки</p>
-</footer>
-
-<script>
-    // Отримуємо елементи кошика
-    const cartItems = document.getElementById("cart-items");
-    const totalElement = document.getElementById("total");
-
-    // Зберігаємо товари кошика
-    let cart = {};
-
-    // Відстежуємо натискання кнопок на сторінці
-    window.addEventListener("click", function(event) {
-
-        // Знаходимо батьківську картку товару
-        const product = event.target.closest(".product");
-
-        if (!product) return;
-
-        const quantityElement = product.querySelector(".quantity");
-        let quantity = Number(quantityElement.textContent);
-
-        // Збільшення лічильника
-        if (event.target.classList.contains("plus")) {
-            quantity++;
-            quantityElement.textContent = quantity;
-        }
-
-        // Зменшення лічильника
-        if (event.target.classList.contains("minus")) {
-            if (quantity > 0) {
-                quantity--;
-                quantityElement.textContent = quantity;
-            }
-        }
-
-        // Додавання товару в кошик
-        if (event.target.classList.contains("add-button")) {
-
-            if (quantity === 0) {
-                alert("Спочатку виберіть кількість товару!");
-                return;
-            }
-
-            const name = product.dataset.name;
-            const price = Number(product.dataset.price);
-
-            if (cart[name]) {
-                cart[name].quantity += quantity;
-            } else {
-                cart[name] = {
-                    price: price,
-                    quantity: quantity
-                };
-            }
-
-            quantityElement.textContent = 0;
-
-            updateCart();
-        }
-    });
-
-    // Оновлення кошика
-    function updateCart() {
-
-        cartItems.innerHTML = "";
-
-        let total = 0;
-        let hasItems = false;
-
-        for (let name in cart) {
-
-            hasItems = true;
-
-            const item = cart[name];
-            const sum = item.price * item.quantity;
-
-            total += sum;
-
-            const div = document.createElement("div");
-            div.className = "cart-item";
-
-            div.textContent =
-                name + " × " + item.quantity +
-                " = " + sum + " грн";
-
-            cartItems.appendChild(div);
-        }
-
-        if (!hasItems) {
-            cartItems.innerHTML = "<p>Кошик порожній</p>";
-        }
-
-        totalElement.textContent = total;
-    }
-</script>
+    <!-- Підключення JavaScript -->
+    <script src="script.js"></script>
 
 </body>
 </html>
